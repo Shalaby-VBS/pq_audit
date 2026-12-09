@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B18"/>
+      <stop offset="0.55" stop-color="#0D1530"/>
+      <stop offset="1" stop-color="#151036"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <!-- Skewed lattice: a nod to the lattice problems behind ML-KEM and ML-DSA. -->
+    <pattern id="lattice" width="64" height="40" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)">
+      <path d="M0 0H64M0 0V40" stroke="#7DD3FC" stroke-opacity="0.07" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.8" fill="#7DD3FC" fill-opacity="0.28"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="latticeMask"><rect width="1280" height="480" fill="url(#fade)"/></mask>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="480" fill="url(#bg)"/>
+  <rect width="1280" height="480" fill="url(#lattice)" mask="url(#latticeMask)"/>
+  <rect width="1280" height="480" fill="url(#glowA)"/>
+  <rect width="1280" height="480" fill="url(#glowB)"/>
+
+  <!-- Left: identity -->
+  <g font-family="'SF Pro Display','Segoe UI',Inter,Helvetica,Arial,sans-serif">
+    <g transform="translate(80 104)">
+      <rect width="268" height="30" rx="15" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.45"/>
+      <circle cx="17" cy="15" r="4" fill="#22D3EE"/>
+      <text x="31" y="20" font-size="13" font-weight="600" letter-spacing="1.6" fill="#A5F3FC">POST-QUANTUM READINESS</text>
+    </g>
+    <text x="78" y="208" font-size="84" font-weight="800" letter-spacing="-2" fill="url(#title)">pq_audit</text>
+    <rect x="82" y="244" width="96" height="4" rx="2" fill="url(#accent)"/>
+    <text x="80" y="290" font-size="25" font-weight="500" fill="#E2E8F0">Cryptography Bill of Materials for</text>
+    <text x="80" y="322" font-size="25" font-weight="500" fill="#E2E8F0">Dart &amp; Flutter apps.</text>
+
+    <g font-size="13" font-weight="600" fill="#CBD5E1">
+      <g transform="translate(80 354)">
+        <rect width="132" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+        <text x="66" y="19" text-anchor="middle">CycloneDX 1.6</text>
+      </g>
+      <g transform="translate(222 354)">
+        <rect width="104" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+        <text x="52" y="19" text-anchor="middle">SARIF 2.1.0</text>
+      </g>
+      <g transform="translate(336 354)">
+        <rect width="168" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+        <text x="84" y="19" text-anchor="middle">Dart · Kotlin · Swift</text>
+      </g>
+    </g>
+    <text x="80" y="420" font-size="14" fill="#64748B">Read-only · offline · no source text in reports</text>
+  </g>
+
+  <!-- Right: terminal card -->
+  <g transform="translate(700 70)" filter="url(#shadow)">
+    <rect width="510" height="340" rx="14" fill="#0A0F1F" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <path d="M0 14a14 14 0 0 1 14-14h482a14 14 0 0 1 14 14v26H0z" fill="#111827"/>
+    <circle cx="22" cy="20" r="6" fill="#F87171"/>
+    <circle cx="42" cy="20" r="6" fill="#FBBF24"/>
+    <circle cx="62" cy="20" r="6" fill="#34D399"/>
+    <text x="255" y="25" text-anchor="middle" font-family="'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#64748B">pq_audit — sample_app</text>
+
+    <g font-family="'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14">
+      <text x="24" y="76" fill="#94A3B8"><tspan fill="#34D399">$</tspan> dart run pq_audit --sarif pq.sarif</text>
+      <text x="24" y="104" fill="#64748B">7 files scanned</text>
+
+      <rect x="24" y="122" width="78" height="20" rx="4" fill="#F87171" fill-opacity="0.16"/>
+      <text x="32" y="137" fill="#FCA5A5" font-weight="700">CRITICAL</text>
+      <text x="114" y="137" fill="#E2E8F0">PQA001  X25519</text>
+      <text x="300" y="137" fill="#64748B">KeyStore.kt:12</text>
+
+      <rect x="24" y="152" width="78" height="20" rx="4" fill="#FB923C" fill-opacity="0.16"/>
+      <text x="32" y="167" fill="#FDBA74" font-weight="700">HIGH</text>
+      <text x="114" y="167" fill="#E2E8F0">PQA002  ECDSA</text>
+      <text x="300" y="167" fill="#64748B">Keys.swift:6</text>
+
+      <rect x="24" y="182" width="78" height="20" rx="4" fill="#FB923C" fill-opacity="0.16"/>
+      <text x="32" y="197" fill="#FDBA74" font-weight="700">HIGH</text>
+      <text x="114" y="197" fill="#E2E8F0">PQA004  MD5</text>
+      <text x="300" y="197" fill="#64748B">broken.dart:2</text>
+
+      <rect x="24" y="212" width="78" height="20" rx="4" fill="#60A5FA" fill-opacity="0.16"/>
+      <text x="32" y="227" fill="#93C5FD" font-weight="700">LOW</text>
+      <text x="114" y="227" fill="#E2E8F0">PQA005  pin-set</text>
+      <text x="300" y="227" fill="#64748B">network_security…</text>
+
+      <text x="24" y="262" fill="#94A3B8">PQ in use: <tspan fill="#A78BFA">ML-KEM-768 · ML-DSA-65 · X-Wing</tspan></text>
+
+      <line x1="24" y1="282" x2="486" y2="282" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="24" y="312" fill="#E2E8F0" font-weight="700">Verdict:</text>
+      <rect x="104" y="296" width="116" height="24" rx="5" fill="#F87171" fill-opacity="0.18" stroke="#F87171" stroke-opacity="0.5"/>
+      <text x="162" y="313" text-anchor="middle" fill="#FCA5A5" font-weight="700">VULNERABLE</text>
+      <text x="236" y="313" fill="#64748B">→ CBOM + SARIF written</text>
+    </g>
+  </g>
+</svg>
