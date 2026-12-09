@@ -141,6 +141,45 @@ void main() {
         expect(r.gaps, ['scan incomplete (see warnings)']);
       });
 
+      test(
+        'verdict: a certificate pin alone is UNVERIFIED, not VULNERABLE',
+        () {
+          write(
+            'lib/a.dart',
+            "import 'dart:io';\n"
+                'void pin(List<int> roots) =>\n'
+                '    SecurityContext().setTrustedCertificatesBytes(roots);',
+          );
+          final r = const ProjectScanner().scan(tmp.path);
+          expect(r.issues.single.effectiveRule, Rule.certificatePinning);
+          expect(r.vulnerableIssues, isEmpty);
+          expect(r.verdict, Verdict.unverified);
+          expect(r.gaps, [
+            'no post-quantum use detected',
+            'certificate pins to rotate before a post-quantum certificate '
+                'migration',
+          ]);
+          expect(buildText(r), contains('Verdict: UNVERIFIED'));
+        },
+      );
+
+      test('verdict: PQ use with a certificate pin is UNVERIFIED', () {
+        write('lib/a.dart', "final alg = 'ML-KEM-768';");
+        write(
+          'android/app/src/main/res/xml/network_security_config.xml',
+          '<network-security-config>\n'
+              '  <domain-config><pin-set><pin digest="SHA-256">x</pin>'
+              '</pin-set></domain-config>\n'
+              '</network-security-config>',
+        );
+        final r = const ProjectScanner().scan(tmp.path);
+        expect(r.verdict, Verdict.unverified);
+        expect(r.gaps, [
+          'certificate pins to rotate before a post-quantum certificate '
+              'migration',
+        ]);
+      });
+
       test('verdict: classical use beats PQ use', () {
         write(
           'lib/a.dart',

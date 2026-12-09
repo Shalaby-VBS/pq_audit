@@ -40,11 +40,22 @@ final class ScanResult {
     (m, f) => f.severity.index > m.index ? f.severity : m,
   );
 
-  /// Reasons a result without issues still cannot be called [Verdict.pqReady].
+  /// Issues that are classical or broken cryptography in use.
+  ///
+  /// A certificate pin ([Rule.certificatePinning]) is an inventory item, not
+  /// a use of classical cryptography: it stays in [issues] and every report,
+  /// but it is a [gaps] reason, so on its own it gives [Verdict.unverified].
+  List<Finding> get vulnerableIssues =>
+      issues.where((f) => f.effectiveRule != Rule.certificatePinning).toList();
+
+  /// Reasons a result without vulnerable issues still cannot be called
+  /// [Verdict.pqReady].
   List<String> get gaps => [
     if (!findings.any((f) => f.algorithm != null && f.effectiveRule == null))
       'no post-quantum use detected',
     if (warnings.isNotEmpty) 'scan incomplete (see warnings)',
+    if (issues.any((f) => f.effectiveRule == Rule.certificatePinning))
+      'certificate pins to rotate before a post-quantum certificate migration',
     ...{
       for (final l in libraries)
         if (l.kind == LibraryKind.classical)
@@ -52,7 +63,7 @@ final class ScanResult {
     },
   ];
 
-  Verdict get verdict => issues.isNotEmpty
+  Verdict get verdict => vulnerableIssues.isNotEmpty
       ? Verdict.vulnerable
       : gaps.isEmpty
       ? Verdict.pqReady
