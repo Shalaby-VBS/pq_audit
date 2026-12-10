@@ -10,9 +10,16 @@ permissions:
   contents: read
 
 jobs:
+  # A tag can point at a commit main never tested, so the full suite gates
+  # the upload. The approval request only appears once it passes.
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   publish:
+    needs: ci
     permissions:
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
     with:
       environment: pub.dev
+      use-flutter: false # pure Dart package; the reusable workflow installs Flutter by default

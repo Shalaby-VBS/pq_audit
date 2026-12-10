@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call: # publish.yml runs this suite on the release tag before uploading
+
+# A newer push to the same PR supersedes the older run; main keeps every run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Least privilege: nothing in CI needs write access.
 permissions:
@@ -11,6 +17,7 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15 # a full run takes ~3 min; fail fast instead of the 6 h default
     strategy:
       fail-fast: false # report every OS/SDK, not just the first failure
       matrix:
@@ -33,6 +40,7 @@ jobs:
 
   schema:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
