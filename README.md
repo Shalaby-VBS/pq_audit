@@ -148,8 +148,8 @@ Every scan ends with one verdict, also written to the SARIF run
 
 | Verdict | Meaning |
 |---|---|
-| `VULNERABLE` | Classical or broken cryptography was found. |
-| `UNVERIFIED` | Nothing classical was found, but readiness cannot be shown: no post-quantum use detected, the scan was incomplete, or a classical package sits in `pubspec.lock` with no traced use. The reasons are listed. |
+| `VULNERABLE` | Classical or broken cryptography was found (`PQA001`–`PQA004`). A certificate pin (`PQA005`) alone does not make a scan vulnerable. |
+| `UNVERIFIED` | Nothing classical was found, but readiness cannot be shown: no post-quantum use detected, the scan was incomplete, a classical package sits in `pubspec.lock` with no traced use, or certificate pins must be rotated before a post-quantum certificate migration. The reasons are listed. |
 | `PQ-READY` | Post-quantum use found, nothing classical, complete scan, no untraced classical package. |
 
 > [!IMPORTANT]
