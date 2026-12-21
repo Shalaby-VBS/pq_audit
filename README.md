@@ -190,7 +190,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
-      - run: dart pub global activate pq_audit 0.1.1
+      - run: dart pub global activate pq_audit 0.1.2
       - run: >-
           dart pub global run pq_audit
           --cbom cbom.cdx.json --sarif pq_audit.sarif --fail-on critical

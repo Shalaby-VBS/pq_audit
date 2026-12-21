@@ -1,8 +1,9 @@
-## Unreleased
+## 0.1.2
 
 - A certificate pin (`PQA005`) alone no longer makes the verdict
   `VULNERABLE`. It is still reported in every output, and it is listed as a
   reason the verdict is `UNVERIFIED` rather than `PQ-READY`.
+- Bump the `test` dev dependency to 1.34.0.
 
 ## 0.1.1
 
