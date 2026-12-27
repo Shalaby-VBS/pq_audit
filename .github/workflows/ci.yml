@@ -5,9 +5,11 @@ on:
   pull_request:
   workflow_call: # publish.yml runs this suite on the release tag before uploading
 
-# A newer push to the same PR supersedes the older run; main keeps every run.
+# A newer push to the same PR supersedes the older run. Other runs get a
+# group of their own (run_id), because a shared group drops a pending run
+# when a newer one queues, even with cancel-in-progress off.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Least privilege: nothing in CI needs write access.
